@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-81D6829LG0"></script>
@@ -12,129 +12,140 @@
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sub-actions in Action: Text-Guided Hand-Role Alignment for Sub-Action Recognition</title>
   <meta name="description" content="BiScopeNet is a text-guided framework for fine-grained egocentric sub-action recognition, explicitly modelling left- and right-hand roles and manipulated objects.">
-  <meta property="og:title" content="Sub-actions in Action: Text-Guided Hand-Role Alignment for Sub-Action Recognition"/>
-  <meta property="og:description" content="BiScopeNet combines FocusAlign and MetaLoss with the BiScopeCap-100K benchmark to improve fine-grained hand-role and object grounding in egocentric video-language models."/>
-  <meta property="og:image" content="assets/BiScopeNet_Teaser.jpg"/>
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
+  <meta name="keywords" content="BMVC 2026, egocentric video, sub-action recognition, video language models, hand-object interaction, video captioning, BiScopeNet, FocusAlign, MetaLoss, BiScopeCap">
+  <meta name="author" content="Sadegh Rahmaniboldaji, Filip Rybansky, Quoc Vuong, Frank Guerin, Andrew Gilbert">
+  <link rel="canonical" href="https://andrewjohngilbert.github.io/BiScopeNet/">
+
+  <!-- Sharing previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://andrewjohngilbert.github.io/BiScopeNet/">
+  <meta property="og:title" content="Sub-actions in Action: Text-Guided Hand-Role Alignment for Sub-Action Recognition">
+  <meta property="og:description" content="BiScopeNet combines FocusAlign and MetaLoss with the BiScopeCap-100K benchmark to improve fine-grained hand-role and object grounding in egocentric video-language models.">
+  <meta property="og:image" content="https://andrewjohngilbert.github.io/BiScopeNet/assets/BiScopeNet_Teaser.jpg">
+  <meta property="og:image:width" content="810">
+  <meta property="og:image:height" content="225">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sub-actions in Action: Text-Guided Hand-Role Alignment for Sub-Action Recognition">
-  <meta name="twitter:description" content="BMVC 2026: fine-grained left/right hand-role understanding for egocentric video-language models.">
-  <meta name="twitter:image" content="assets/BiScopeNet_Teaser.jpg">
-  <meta name="keywords" content="BMVC 2026, egocentric video, sub-action recognition, video language models, hand-object interaction, video captioning, BiScopeNet, FocusAlign, MetaLoss, BiScopeCap">
+  <meta name="twitter:description" content="BiScopeNet combines FocusAlign and MetaLoss with the BiScopeCap-100K benchmark to improve fine-grained hand-role and object grounding in egocentric video-language models.">
+  <meta name="twitter:image" content="https://andrewjohngilbert.github.io/BiScopeNet/assets/BiScopeNet_Teaser.jpg">
 
-  <title>Sub-actions in Action: Text-Guided Hand-Role Alignment for Sub-Action Recognition</title>
-  <link rel="icon" type="image/x-icon" href="static/images/favicon-32x32.png">
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="Sub-actions in Action: Text-Guided Hand-Role Alignment for Sub-Action Recognition">
+  <meta name="citation_author" content="Sadegh Rahmaniboldaji">
+  <meta name="citation_author" content="Filip Rybansky">
+  <meta name="citation_author" content="Quoc Vuong">
+  <meta name="citation_author" content="Frank Guerin">
+  <meta name="citation_author" content="Andrew Gilbert">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="British Machine Vision Conference (BMVC)">
+  <meta name="citation_pdf_url" content="https://andrewjohngilbert.github.io/BiScopeNet/assets/BiScopeNet_BMVC2026.pdf">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Sub-actions in Action: Text-Guided Hand-Role Alignment for Sub-Action Recognition",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "Sadegh Rahmaniboldaji"
+      },
+      {
+        "@type": "Person",
+        "name": "Filip Rybansky"
+      },
+      {
+        "@type": "Person",
+        "name": "Quoc Vuong"
+      },
+      {
+        "@type": "Person",
+        "name": "Frank Guerin"
+      },
+      {
+        "@type": "Person",
+        "name": "Andrew Gilbert"
+      }
+    ],
+    "datePublished": "2026",
+    "url": "https://andrewjohngilbert.github.io/BiScopeNet/",
+    "description": "BiScopeNet is a text-guided framework for fine-grained egocentric sub-action recognition, explicitly modelling left- and right-hand roles and manipulated objects.",
+    "image": "https://andrewjohngilbert.github.io/BiScopeNet/assets/BiScopeNet_Teaser.jpg",
+    "isPartOf": {
+      "@type": "CreativeWork",
+      "name": "British Machine Vision Conference (BMVC)"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="static/images/favicon-32x32.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/project.css">
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/bulma-carousel.min.js"></script>
-  <script src="static/js/bulma-slider.min.js"></script>
-  <script src="static/js/index.js"></script>
-
-  <style>
-    .question-banner { max-width: 900px; margin: 0 auto; }
-    .question-banner h2 { line-height: 1.2; }
-    .feature-card { height: 100%; border-radius: 14px; padding: 1.5rem; background: #f7f7f7; }
-    .result-number { font-size: 2.35rem; font-weight: 700; line-height: 1; margin-bottom: .35rem; }
-    .result-label { font-size: .95rem; color: #555; }
-    .figure-caption { max-width: 900px; margin: 1rem auto 0; }
-    .method-pill { display: inline-block; border-radius: 999px; padding: .25rem .7rem; margin: .15rem; background: #f2f2f2; font-weight: 600; }
-    .faq details { margin-bottom: .8rem; border-bottom: 1px solid #ddd; padding-bottom: .8rem; }
-    .faq summary { cursor: pointer; font-weight: 700; }
-    .bibtex-wrap { position: relative; }
-    .copy-button { position: absolute; top: .6rem; right: .6rem; }
-    .metric-strip { margin-top: 2rem; }
-    .metric-strip .column { display: flex; }
-    .metric-strip .feature-card { width: 100%; }
-    .mini-label { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; color: #777; font-weight: 700; }
-  </style>
+  <script defer src="static/js/project.js"></script>
 </head>
-<body>
+<body class="project-page">
 
-<section class="hero">
-  <div class="hero-body">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">Sub-actions in Action:<br>Text-Guided Hand-Role Alignment for Sub-Action Recognition</h1>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><a href="https://www.linkedin.com/in/sadegh-rahmani" target="_blank">Sadegh Rahmaniboldaji</a><sup>1</sup></span>
-            <span class="author-block"><a href="https://github.com/filip1O" target="_blank">Filip Rybansky</a><sup>1</sup></span>
-            <span class="author-block"><a href="https://www.ncl.ac.uk/medical-sciences/people/profile/quocvuong.html" target="_blank">Quoc Vuong</a><sup>1</sup></span>
-            <span class="author-block"><a href="https://www.surrey.ac.uk/people/frank-guerin" target="_blank">Frank Guerin</a><sup>1</sup></span>
-            <span class="author-block"><a href="https://andrewjohngilbert.github.io/" target="_blank">Andrew Gilbert</a><sup>1</sup></span>
-          </div>
-
-          <div class="is-size-5 publication-authors">
-            <span class="author-block"><sup>1</sup> University of Surrey &nbsp; <sup>2</sup> Newcastle University<br>
-              <strong>British Machine Vision Conference (BMVC) 2026</strong>
-            </span>
-          </div>
-
-          <div class="publication-links" style="margin-top:1.5rem;">
-            <span class="link-block">
-              <a href="assets/BiScopeNet_BMVC2026.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
-              </a>
-            </span>
-            <span class="link-block">
-              <a href="https://arxiv.org/abs/2611.16056" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Arxiv</span>
-              </a>
-            </span>  
-            <span class="link-block">
-              <a href="assets/BMVC26_BiScope_Poster.pdf" target="_blank" class="external-link button is-medium is-rounded is-dark">
-                <span class="icon"><i class="fas fa-file-image"></i></span><span>Poster</span>
-              </a>
-            </span>                        
-            <span class="link-block">
-              <a href="https://github.com/SadeghRahmaniB/biscopenet" target="_blank" class="external-link button is-normal is-rounded is-dark">
-            <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
-              </a>
-            </span>   
-            <span class="link-block">
-              <a href="https://huggingface.co/datasets/SadeghRahmaniB/BiScopeCap" target="_blank" class="external-link button is-normal is-rounded is-dark">
-            <span class="icon"><i class="fab fa-hugging-face"></i></span><span>Dataset</span>
-              </a>
-            </span>                      
-          </div>
-        </div>
-      </div>
+  <div class="site-bar">
+    <div class="site-bar-inner">
+      <a href="https://andrewjohngilbert.github.io/">Andrew Gilbert</a>
+      <nav aria-label="Main site">
+        <a href="https://andrewjohngilbert.github.io/research/">Research</a>
+        <a href="https://andrewjohngilbert.github.io/publications/">Publications</a>
+        <a href="https://andrewjohngilbert.github.io/phd/">PhD opportunities</a>
+      </nav>
     </div>
   </div>
-</section>
 
-<section class="section pt-0">
-  <div class="container is-max-desktop question-banner has-text-centered">
-    <h2 class="title is-2">Can a video-language model tell what each hand is actually doing?</h2>
+  <main>
+  <header class="project-header">
+    <div class="container">
+      <h1 class="publication-title">Sub-actions in Action:<br>Text-Guided Hand-Role Alignment for Sub-Action Recognition</h1>
+      <div class="publication-authors">
+        <span class="author-block"><a href="https://www.linkedin.com/in/sadegh-rahmani" target="_blank" rel="noopener">Sadegh Rahmaniboldaji</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://github.com/filip1O" target="_blank" rel="noopener">Filip Rybansky</a><sup>2</sup>,</span>
+        <span class="author-block"><a href="https://www.ncl.ac.uk/psychology/people/profile/quocvuong.html" target="_blank" rel="noopener">Quoc Vuong</a><sup>2</sup>,</span>
+        <span class="author-block"><a href="https://www.surrey.ac.uk/people/frank-guerin" target="_blank" rel="noopener">Frank Guerin</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://andrewjohngilbert.github.io/">Andrew Gilbert</a><sup>1</sup></span>
+      </div>
+      <div class="affiliations">
+        <span><sup>1</sup> University of Surrey</span>
+        <span><sup>2</sup> Newcastle University</span>
+      </div>
+      <p class="venue">British Machine Vision Conference (BMVC) 2026</p>
+      <div class="publication-links">
+        <a class="button" href="assets/BiScopeNet_BMVC2026.pdf" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span><span>Paper</span></a>
+        <a class="button" href="https://arxiv.org/abs/2611.16056" target="_blank" rel="noopener"><span class="icon"><i class="ai ai-arxiv" aria-hidden="true"></i></span><span>arXiv</span></a>
+        <a class="button" href="assets/BMVC26_BiScope_Poster.pdf" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-image" aria-hidden="true"></i></span><span>Poster</span></a>
+        <a class="button" href="https://github.com/SadeghRahmaniB/biscopenet" target="_blank" rel="noopener"><span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span><span>Code</span></a>
+        <a class="button" href="https://huggingface.co/datasets/SadeghRahmaniB/BiScopeCap" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-database" aria-hidden="true"></i></span><span>Dataset</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section is-tight">
+    <div class="container is-max-desktop question-banner has-text-centered">
+    <h2 class="title is-3">Can a video-language model tell what each hand is actually doing?</h2>
     <p class="subtitle is-4">Recognising the overall action is not enough. In egocentric video, the left and right hands can play different roles, manipulate different objects, and change those roles within the same activity.</p>
     <p class="is-size-5"><strong>BiScopeNet makes those sub-actions explicit.</strong> It aligns video features with text-guided hand-role cues and trains the model to prioritise visually grounded objects rather than structural metadata.</p>
   </div>
-</section>
+  </section>
 
-<section class="hero teaser">
-  <div class="container is-max-desktop">
+  <section class="section is-tight">
+    <div class="container is-max-desktop">
     <div class="hero-body">
-      <img src="assets/BiScopeNet_Teaser.jpg" alt="Comparison of baseline video-language models and BiScopeNet for hand-role sub-action recognition">
-      <h2 class="subtitle has-text-centered figure-caption">
-        Baseline models often describe only the high-level action or omit the specific role of each hand. BiScopeNet instead generates structured captions that explicitly describe the action, left-hand role, right-hand role, and manipulated objects.
-      </h2>
+      <img src="assets/BiScopeNet_Teaser.jpg" alt="Comparison of baseline video-language models and BiScopeNet for hand-role sub-action recognition" width="810" height="225">
+      <p class="figure-caption">Baseline models often describe only the high-level action or omit the specific role of each hand. BiScopeNet instead generates structured captions that explicitly describe the action, left-hand role, right-hand role, and manipulated objects.</p>
     </div>
   </div>
-</section>
+  </section>
 
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
+  <section class="section is-band" id="abstract">
+    <div class="container is-max-desktop">
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
@@ -146,27 +157,11 @@
       </div>
     </div>
   </div>
-</section>
-
-<!-- Paper poster -->
-
-  <section class="hero is-small is-light">
-  <div class="hero-body">
-    <div class="container">
-      <h2 class="title">Poster</h2>
-
-      <iframe  src="assets/BMVC26_BiScope_Poster.pdf" width="100%" height="1000">
-          </iframe>
-        
-      </div>
-    </div>
   </section>
 
-<!--End paper poster -->
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">From an action to its sub-actions</h2>
+  <section class="section">
+    <div class="container is-max-desktop">
+    <h2 class="title is-3">From an action to its sub-actions</h2>
     <div class="columns">
       <div class="column">
         <div class="feature-card">
@@ -184,14 +179,14 @@
       </div>
     </div>
   </div>
-</section>
+  </section>
 
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Two complementary components</h2>
+  <section class="section is-band">
+    <div class="container is-max-desktop">
+    <h2 class="title is-3">Two complementary components</h2>
     <div class="columns">
       <div class="column">
-        <div class="feature-card" style="background:white;">
+        <div class="feature-card">
           <h3 class="title is-4">1. FocusAlign</h3>
           <p>Standard projectors treat visual tokens uniformly. FocusAlign instead uses text-guided cross-attention to re-weight video features around action- and hand-relevant evidence.</p>
           <p class="mt-3"><span class="method-pill">Text-to-video attention</span><span class="method-pill">Adaptive gating</span><span class="method-pill">Residual refinement</span></p>
@@ -199,7 +194,7 @@
         </div>
       </div>
       <div class="column">
-        <div class="feature-card" style="background:white;">
+        <div class="feature-card">
           <h3 class="title is-4">2. MetaLoss</h3>
           <p>Structured captions contain useful spatial metadata, but those tokens should not dominate language modelling. MetaLoss masks metadata spans and upweights object words.</p>
           <p class="mt-3"><span class="method-pill">Mask metadata</span><span class="method-pill">Object weighting</span><span class="method-pill">Grounded supervision</span></p>
@@ -208,22 +203,20 @@
       </div>
     </div>
   </div>
-</section>
+  </section>
 
-<section class="hero teaser">
-  <div class="container is-max-desktop">
+  <section class="section">
+    <div class="container is-max-desktop">
     <div class="hero-body">
       <h2 class="title is-3">Architecture</h2>
-      <img src="assets/BiScopeNet_System.png" alt="Overview of the BiScopeNet architecture with BiScopeCap, FocusAlign and MetaLoss">
-      <h2 class="subtitle has-text-centered figure-caption">
-        Video frames are encoded into spatiotemporal tokens. FocusAlign performs text-guided cross-modal alignment and adaptive gating before the representation is projected into the LLM. During training, MetaLoss masks auxiliary metadata while emphasising grounded object terms.
-      </h2>
+      <img src="assets/BiScopeNet_System.png" alt="Overview of the BiScopeNet architecture with BiScopeCap, FocusAlign and MetaLoss" width="4399" height="1102" loading="lazy">
+      <p class="figure-caption is-long">Video frames are encoded into spatiotemporal tokens. FocusAlign performs text-guided cross-modal alignment and adaptive gating before the representation is projected into the LLM. During training, MetaLoss masks auxiliary metadata while emphasising grounded object terms.</p>
     </div>
   </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container is-max-desktop">
+  <section class="section is-band">
+    <div class="container is-max-desktop">
     <h2 class="title is-3">BiScopeCap-100K</h2>
     <div class="content has-text-justified">
       <p>
@@ -251,76 +244,75 @@
       </div>
     </div>
   </div>
-</section>
+  </section>
 
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Key results</h2>
+  <section class="section">
+    <div class="container is-max-desktop">
+    <h2 class="title is-3">Key results</h2>
     <div class="columns is-multiline has-text-centered">
       <div class="column is-one-third">
-        <div class="feature-card" style="background:white;">
+        <div class="feature-card">
           <div class="result-number">30.7%</div>
           <div class="result-label">Action recognition with BiScopeNet + VideoChatGPT, up from 14.3%</div>
         </div>
       </div>
       <div class="column is-one-third">
-        <div class="feature-card" style="background:white;">
+        <div class="feature-card">
           <div class="result-number">47.9%</div>
           <div class="result-label">Object recognition with BiScopeNet + VideoChatGPT, up from 30.1%</div>
         </div>
       </div>
       <div class="column is-one-third">
-        <div class="feature-card" style="background:white;">
+        <div class="feature-card">
           <div class="result-number">488 → 7</div>
           <div class="result-label">Unstructured outputs with the VideoChatGPT backbone</div>
         </div>
       </div>
     </div>
-
     <div class="content has-text-justified mt-5">
       <p>
         The gains are not tied to one model family. With the NVILA backbone, BiScopeNet reaches <strong>45.5% action recognition, 44.9% right-hand recognition, 41.2% left-hand recognition, and 58.9% object recognition</strong>, while producing zero unstructured outputs. With VideoChatGPT, the largest gains are especially clear in action and object recognition, and replacing CLIP with DINOv3 improves performance further.
       </p>
     </div>
   </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container is-max-desktop">
+  <section class="section is-band">
+    <div class="container is-max-desktop">
     <h2 class="title is-3">What changes in the generated captions?</h2>
-    <img src="assets/BiScopeNet_Qualitative.jpg" alt="Qualitative comparison of BiScopeNet and baseline video-language models">
+    <img src="assets/BiScopeNet_Qualitative.jpg" alt="Qualitative comparison of BiScopeNet and baseline video-language models" width="812" height="455" loading="lazy">
     <div class="content has-text-justified figure-caption">
       <p>
         Baselines often misidentify the manipulated object, swap left/right hand roles, or produce long but weakly grounded descriptions. BiScopeNet produces shorter, more structured outputs that more closely match the visible hand-object interaction. The qualitative examples also show a second benefit: substantially fewer malformed, unfinished, or tag-filled responses.
       </p>
     </div>
   </div>
-</section>
+  </section>
 
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
+  <section class="section">
+    <div class="container is-max-desktop">
     <h2 class="title is-3">How is sub-action recognition evaluated?</h2>
     <div class="columns">
       <div class="column">
-        <div class="feature-card" style="background:white;">
+        <div class="feature-card">
           <h3 class="title is-5">Action recognition</h3>
           <p>Does the caption correctly identify the overall action being performed?</p>
         </div>
       </div>
       <div class="column">
-        <div class="feature-card" style="background:white;">
+        <div class="feature-card">
           <h3 class="title is-5">Right-hand role</h3>
           <p>Does it correctly identify what the right hand is doing?</p>
         </div>
       </div>
       <div class="column">
-        <div class="feature-card" style="background:white;">
+        <div class="feature-card">
           <h3 class="title is-5">Left-hand role</h3>
           <p>Does it correctly identify what the left hand is doing?</p>
         </div>
       </div>
       <div class="column">
-        <div class="feature-card" style="background:white;">
+        <div class="feature-card">
           <h3 class="title is-5">Object recognition</h3>
           <p>Are the manipulated objects correctly identified and grounded in the action?</p>
         </div>
@@ -330,106 +322,83 @@
       <p>The paper uses an independent LLM-as-a-judge protocol to score these four dimensions. A manual check on 100 predicted captions shows close agreement between automated and human scoring, with overall action accuracy differing by less than one percentage point and the hand/object metrics typically within a few percentage points.</p>
     </div>
   </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container is-max-desktop has-text-centered">
-    <h2 class="title is-3">Want to explore the details?</h2>
-    <p class="subtitle">Read the paper for the full method, dataset construction, ablations, and qualitative analysis.</p>
-    <div class="publication-links">
-      <span class="link-block">
-        <a href="assets/BiScopeNet_BMVC2026.pdf" target="_blank" class="external-link button is-medium is-rounded is-dark">
-          <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Download Paper</span>
-        </a>
-      </span>
-            <span class="link-block">
-              <a href="https://arxiv.org/abs/2611.16056" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Arxiv</span>
-              </a>
-            </span>  
-            <span class="link-block">
-              <a href="assets/BMVC26_BiScope_Poster.pdf" target="_blank" class="external-link button is-medium is-rounded is-dark">
-                <span class="icon"><i class="fas fa-file-image"></i></span><span>Poster</span>
-              </a>
-            </span>                        
-            <span class="link-block">
-              <a href="https://github.com/SadeghRahmaniB/biscopenet" target="_blank" class="external-link button is-normal is-rounded is-dark">
-            <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
-              </a>
-            </span>   
-            <span class="link-block">
-              <a href="https://huggingface.co/datasets/SadeghRahmaniB/BiScopeCap" target="_blank" class="external-link button is-normal is-rounded is-dark">
-            <span class="icon"><i class="fab fa-hugging-face"></i></span><span>Dataset</span>
-              </a>
-            </span>       
+  <section class="section is-band" id="poster">
+    <div class="container">
+      <h2 class="title is-3">Poster</h2>
+      <iframe class="document-embed" src="assets/BMVC26_BiScope_Poster.pdf" title="Poster: Sub-actions in Action: Text-Guided Hand-Role Alignment for Sub-Action Recognition" loading="lazy"></iframe>
+      <div class="publication-links">
+        <a class="button" href="assets/BMVC26_BiScope_Poster.pdf" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span><span>Open the poster</span></a>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section hero is-light faq">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3">Frequently Asked Questions</h2>
-    <details open>
-      <summary>What is “sub-action detection”?</summary>
-      <p class="mt-2">Rather than only naming the overall activity, sub-action detection requires the model to explicitly recognise the role of each hand and the objects being manipulated within that ongoing action.</p>
-    </details>
-    <details>
-      <summary>Does BiScopeNet replace the video encoder or LLM?</summary>
-      <p class="mt-2">No. The framework operates at the projection stage between the vision encoder and language model. In the reported experiments, the core vision encoder and LLM remain frozen while FocusAlign is trained.</p>
-    </details>
-    <details>
-      <summary>Why is MetaLoss needed if the metadata is useful?</summary>
-      <p class="mt-2">The spatial metadata is useful as structural guidance, but predicting markup and bounding-box tokens is not the end task. MetaLoss masks those spans from the language loss while increasing the weight of visually grounded object terms.</p>
-    </details>
-    <details>
-      <summary>Does the method generalise across backbones?</summary>
-      <p class="mt-2">The experiments integrate BiScopeNet into both NVILA and VideoChatGPT and also test several vision encoders. The framework improves performance across these settings, supporting its backbone-agnostic design.</p>
-    </details>
-    <details>
-      <summary>When will BiScopeCap be released?</summary>
-      <p class="mt-2">The paper states that the dataset, derived annotations, and curation scripts will be released publicly upon acceptance, while the underlying raw videos remain governed by their original dataset licences.</p>
-    </details>
-  </div>
-</section>
+  <section class="section" id="explore">
+    <div class="container has-text-centered">
+      <h2 class="title is-3">Want to explore the details?</h2>
+      <p>Read the paper for the full method, dataset construction, ablations, and qualitative analysis.</p>
+      <div class="publication-links">
+        <a class="button" href="assets/BiScopeNet_BMVC2026.pdf" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-pdf" aria-hidden="true"></i></span><span>Paper</span></a>
+        <a class="button" href="https://arxiv.org/abs/2611.16056" target="_blank" rel="noopener"><span class="icon"><i class="ai ai-arxiv" aria-hidden="true"></i></span><span>arXiv</span></a>
+        <a class="button" href="assets/BMVC26_BiScope_Poster.pdf" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-file-image" aria-hidden="true"></i></span><span>Poster</span></a>
+        <a class="button" href="https://github.com/SadeghRahmaniB/biscopenet" target="_blank" rel="noopener"><span class="icon"><i class="fab fa-github" aria-hidden="true"></i></span><span>Code</span></a>
+        <a class="button" href="https://huggingface.co/datasets/SadeghRahmaniB/BiScopeCap" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-database" aria-hidden="true"></i></span><span>Dataset</span></a>
+      </div>
+    </div>
+  </section>
 
-<section class="section" id="BibTeX">
-  <div class="container is-max-desktop content bibtex-wrap">
-    <h2 class="title">BibTeX</h2>
-    <button class="button is-small copy-button" onclick="copyBibtex()">Copy BibTeX</button>
-    <pre><code id="bibtex">@inproceedings{Rahmaniboldaji2026BiScopeNet,
+  <section class="section is-band faq" id="faq">
+    <div class="container">
+      <h2 class="title is-3">Frequently Asked Questions</h2>
+      <details open>
+        <summary>What is “sub-action detection”?</summary>
+        <p>Rather than only naming the overall activity, sub-action detection requires the model to explicitly recognise the role of each hand and the objects being manipulated within that ongoing action.</p>
+      </details>
+      <details>
+        <summary>Does BiScopeNet replace the video encoder or LLM?</summary>
+        <p>No. The framework operates at the projection stage between the vision encoder and language model. In the reported experiments, the core vision encoder and LLM remain frozen while FocusAlign is trained.</p>
+      </details>
+      <details>
+        <summary>Why is MetaLoss needed if the metadata is useful?</summary>
+        <p>The spatial metadata is useful as structural guidance, but predicting markup and bounding-box tokens is not the end task. MetaLoss masks those spans from the language loss while increasing the weight of visually grounded object terms.</p>
+      </details>
+      <details>
+        <summary>Does the method generalise across backbones?</summary>
+        <p>The experiments integrate BiScopeNet into both NVILA and VideoChatGPT and also test several vision encoders. The framework improves performance across these settings, supporting its backbone-agnostic design.</p>
+      </details>
+      <details>
+        <summary>Where can I get BiScopeCap?</summary>
+        <p>The captions and annotations are available on <a href="https://huggingface.co/datasets/SadeghRahmaniB/BiScopeCap" target="_blank" rel="noopener">Hugging Face</a>. The raw videos are not included and remain governed by their original dataset licences.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container">
+      <h2 class="title is-3">BibTeX</h2>
+      <div class="bibtex-wrap">
+        <div class="bibtex-tools"><button class="button is-small copy-button" type="button" data-copy-bibtex>Copy BibTeX</button></div>
+        <pre><code id="bibtex">@inproceedings{Rahmaniboldaji2026BiScopeNet,
   author    = {Sadegh Rahmaniboldaji and Filip Rybansky and Quoc Vuong and Frank Guerin and Andrew Gilbert},
   title     = {Sub-actions in Action: Text-Guided Hand-Role Alignment for Sub-Action Recognition},
   booktitle = {British Machine Vision Conference (BMVC)},
   year      = {2026}
 }</code></pre>
-  </div>
-</section>
-
-<footer class="footer">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-8">
-        <div class="content">
-          <p>
-            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>, adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page. This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
-          </p>
-        </div>
       </div>
     </div>
-  </div>
-</footer>
+  </section>
+  </main>
 
-<script>
-function copyBibtex() {
-  const text = document.getElementById('bibtex').innerText;
-  navigator.clipboard.writeText(text).then(() => {
-    const button = document.querySelector('.copy-button');
-    const oldText = button.innerText;
-    button.innerText = 'Copied!';
-    setTimeout(() => button.innerText = oldText, 1500);
-  });
-}
-</script>
+  <footer class="footer">
+    <p>Part of the research of <a href="https://andrewjohngilbert.github.io/">Dr Andrew Gilbert</a>, University of Surrey. See <a href="https://andrewjohngilbert.github.io/publications/">all publications</a>.</p>
+    <p class="share">Share this page:
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fandrewjohngilbert.github.io%2FBiScopeNet%2F" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fandrewjohngilbert.github.io%2FBiScopeNet%2F&amp;text=Sub-actions%20in%20Action%3A%20Text-Guided%20Hand-Role%20Alignment%20for%20Sub-Action%20Recognition" target="_blank" rel="noopener">X</a> ·
+      <button type="button" data-copy-link>Copy link</button>
+    </p>
+    <p>Built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, adopted from <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>. Licensed under <a rel="license noopener" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>.</p>
+  </footer>
 
 </body>
 </html>
